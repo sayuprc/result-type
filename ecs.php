@@ -12,7 +12,7 @@ return ECSConfig::configure()
     ])
     ->withRootFiles()
     ->withSpacing(Option::INDENTATION_SPACES, PHP_EOL)
-    ->withPhpCsFixerSets(psr2: true, psr12: true)
+    ->withPreparedSets(psr12: true)
     ->withRules([
         \PHP_CodeSniffer\Standards\Generic\Sniffs\WhiteSpace\LanguageConstructSpacingSniff::class,
 
