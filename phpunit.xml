@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<phpunit colors="true">
+<phpunit
+  colors="true"
+  failOnDeprecation="true"
+  displayDetailsOnTestsThatTriggerDeprecations="true"
+>
   <testsuites>
     <testsuite name="Test suite">
       <directory>tests</directory>
