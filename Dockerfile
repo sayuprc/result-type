@@ -2,14 +2,15 @@ FROM php:8.4-cli
 
 WORKDIR /var/www/html
 
+COPY --from=ghcr.io/php/pie:bin /pie /usr/local/bin/pie
+
 RUN apt-get update -y \
   && apt-get install -y \
     git \
     unzip \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/* \
-  && pecl channel-update pecl.php.net \
-  && pecl install xdebug \
+  && pie install xdebug/xdebug \
   && docker-php-ext-enable xdebug
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
