@@ -1,0 +1,24 @@
+name: Verify actions lockfile
+
+on:
+  pull_request:
+  push:
+    branches: ["0.x"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify actions lockfile
+
+    runs-on: ubuntu-slim
+
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
